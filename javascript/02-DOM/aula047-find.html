@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+            font-size: large;
+        }
+        .caixa{
+            border: 5px solid #000;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            margin: 5px;
+            padding: 5px;
+        }
+        .verde{
+            border-color: rgb(20, 120, 23) !important;
+            background-color: rgb(220, 255, 255) !important;
+        }
+        .azul{
+            border-color: rgb(20, 60, 120) !important;
+            background-color: rgb(220, 230, 255) !important;
+        }
+
+        .vermelho{
+            border-color: rgb(120, 20, 20) !important;
+            background-color: rgb(255, 220, 220) I !important;
+        }
+        button{
+            width: 150px;
+            height: 40px;
+            background-color: #025;
+            color: #fff;
+            cursor: pointer;
+            border-radius: 10px;
+            margin-top: 5px;
+        }
+        #caixa_pesquisar input{
+            padding: 10px;
+            border-radius: 5px;
+            width: 300px;
+        }
+    </style>
+</head>
+<body>
+    <div id="caixa_array" class="caixa verde">
+        <p>Array: </p>
+        <p id="array"></p>
+    </div>
+    
+    <div id="caixa_pesquisa" class="caixa azul">
+        <label>Pesquisar por</label>
+        <input type="text" name="txt_pesquisar" id="txt_pesquisar">
+        <button id="btnPesquisar">Pesquisar</button>
+    </div>
+
+    <div id="caixa_resultado" class="caixa vermelho">
+        <p>Resultado: </p>
+        <p id="resultado">
+
+        </p>
+    </div>
+
+    <script>
+        const p_array = document.querySelector("#array")
+        const txt_pesquisar = document.querySelector("#txt_pesquisar")
+        const btn_pesquisar = document.querySelector("#btnPesquisar")
+        const resultado = document.querySelector("#resultado")
+
+        const elementos = ["10","20","30","40","34","44","65","11","12","13","14","15","16","17","18", "html", "css", "javascript"]
+        p_array.innerHTML = `[${elementos}]`
+
+        btn_pesquisar.addEventListener("click",()=>{
+            resultado.innerHTML = "valor não encontrado"
+            const ret = elementos.find((element, index)=>{
+                if(element.toUpperCase() == txt_pesquisar.value.toUpperCase()){
+                    resultado.innerHTML = `valor encontrado: ${element} na posição ${index}`
+                    return element
+                }
+            })
+        })
+        
+    </script>
+</body>
+</html>
